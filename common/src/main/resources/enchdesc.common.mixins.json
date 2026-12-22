@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_18",
   "mixins": [],
   "client": [
-    "patch.AccessorAbstractContainerScreen",
     "patch.MixinItemEnchants",
     "patch.MixinItemStack"
   ],

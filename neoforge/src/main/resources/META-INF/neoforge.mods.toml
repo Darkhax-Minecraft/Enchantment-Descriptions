@@ -4,9 +4,9 @@ issueTrackerURL = "https://github.com/Darkhax-Minecraft/Enchantment-Descriptions
 
 [[mods]]
 modId = "enchdesc"
-version = "26.3.0.0"
+version = "26.4.1.0"
 displayName = "EnchantmentDescriptions"
-updateJSONURL = "https://updates.blamejared.com/get?n=enchdesc&gv=26.3&ml=neoforge"
+updateJSONURL = "https://updates.blamejared.com/get?n=enchdesc&gv=26.4.1&ml=neoforge"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions"
 iconFile = "logo_enchdesc.png"
 credits = "This project is made possible with Patreon support from players like you. Thank you! lothrazar, techsquirrel, Tobias Ward, noobanidus"
@@ -22,14 +22,14 @@ config = "enchdesc.neoforge.mixins.json"
 [[dependencies.enchdesc]]
 modId = "minecraft"
 type = "required"
-versionRange = "26.3"
+versionRange = "26.4"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.enchdesc]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.16-beta,)"
+versionRange = "[26.4.0.4-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
