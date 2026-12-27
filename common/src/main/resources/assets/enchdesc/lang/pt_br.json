@@ -23,7 +23,7 @@
   "enchantment.minecraft.flame.desc": "Flechas disparadas pelo arco causarão dano de fogo adicional.",
   "enchantment.minecraft.infinity.desc": "Permite disparar flechas normais sem custo. É necessário ter pelo menos uma flecha para que isso funcione.",
   "enchantment.minecraft.luck_of_the_sea.desc": "Aumenta a chance de obter itens valiosos ao pescar.",
-  "enchantment.minecraft.lure.desc": "Reduz o tempo necessário para um peixe morda o anzol.",
+  "enchantment.minecraft.lure.desc": "Reduz o tempo necessário para um peixe morder o anzol.",
   "enchantment.minecraft.depth_strider.desc": "Aumenta a velocidade de movimento debaixo d'água.",
   "enchantment.minecraft.frost_walker.desc": "Congela a água sob o jogador em gelo fosco.",
   "enchantment.minecraft.mending.desc": "Repara a durabilidade de armaduras e ferramentas com XP.",
@@ -42,6 +42,7 @@
   "enchantment.minecraft.breach.desc": "Aumenta a eficácia de ataques contra alvos com armadura.",
   "enchantment.minecraft.density.desc": "Aumenta o dano de ataque com base na distância de queda.",
   "enchantment.minecraft.wind_burst.desc": "Ataques de impacto lançam o jogador de volta ao ar.",
+  "enchantment.minecraft.lunge.desc": "O jogador dá uma investida para a frente ao usar a lança.",
   "enchdesc.activate.message": "Segure Shift para ver as descrições dos encantamentos.",
 
   "__comment_jei": "Compatibilidade com JEI",
