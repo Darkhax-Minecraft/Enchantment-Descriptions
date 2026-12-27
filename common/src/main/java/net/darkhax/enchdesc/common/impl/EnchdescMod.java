@@ -67,7 +67,7 @@ public class EnchdescMod {
     }
 
     public void setupContext(ItemStack stack) {
-        if (this.canDisplayDescription(stack) && this.isKeybindConditionMet()) {
+        if (this.canDisplayDescription(stack)) {
             if (stack.getEnchantments() instanceof ContextProvider provider) {
                 provider.enchdesc$setStack(stack);
             }
@@ -122,7 +122,7 @@ public class EnchdescMod {
 
     public void insertDescriptions(Holder<Enchantment> enchantment, int level, Consumer<Component> lines) {
         ResourceKey<Enchantment> key = getKey(enchantment);
-        if (key == null) {
+        if (key == null || !this.isKeybindConditionMet()) {
             return;
         }
         final MutableComponent description = getDescription(enchantment, key.location(), level);
