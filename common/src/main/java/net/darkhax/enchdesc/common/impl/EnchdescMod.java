@@ -23,6 +23,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.function.Consumer;
 
 public class EnchdescMod {
@@ -38,9 +41,29 @@ public class EnchdescMod {
             throw new IllegalStateException("The " + Constants.MOD_NAME + " has already been initialized.");
         }
         if (Services.PLATFORM.isPhysicalClient()) {
-            config = ConfigManager.load(Constants.MOD_ID, new Config());
+            config = loadConfig();
         }
         hasInitialized = true;
+    }
+
+    private static Config loadConfig() {
+        try {
+            return ConfigManager.load(Constants.MOD_ID, new Config());
+        }
+        catch (Exception e) {
+            final Path file = net.darkhax.pricklemc.common.api.services.Services.PLATFORM.getConfigPath().resolve(Constants.MOD_ID + ".json");
+            final Path backup = file.resolveSibling(Constants.MOD_ID + ".json.bak");
+            Constants.LOG.warn("Unable to read the config file '{}'. The default settings will be used.", file, e);
+            try {
+                Files.move(file, backup, StandardCopyOption.REPLACE_EXISTING);
+                Constants.LOG.warn("The invalid config file was moved to '{}'.", backup);
+                return ConfigManager.load(Constants.MOD_ID, new Config());
+            }
+            catch (Exception backupError) {
+                Constants.LOG.warn("Unable to replace the config file '{}'.", file, backupError);
+                return new Config();
+            }
+        }
     }
 
     public void setupContext(ItemStack stack) {
