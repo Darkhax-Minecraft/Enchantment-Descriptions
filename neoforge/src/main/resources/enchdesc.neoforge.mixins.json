@@ -4,7 +4,9 @@
   "package": "net.darkhax.enchdesc.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": [],
+  "client": [
+    "MixinApothicTooltipUtil"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1
