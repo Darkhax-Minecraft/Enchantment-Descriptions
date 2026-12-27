@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -14,15 +15,20 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import org.apache.commons.lang3.StringUtils;
 
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 public class EnchDescCommon {
 
     private final ConfigSchema config;
     private final DescriptionManager descriptions;
+    private final Function<ItemStack, Map<Enchantment, Integer>> effectiveEnchantments;
 
-    public EnchDescCommon(Path configPath) {
+    public EnchDescCommon(Path configPath, Function<ItemStack, Map<Enchantment, Integer>> effectiveEnchantments) {
+
+        this.effectiveEnchantments = effectiveEnchantments;
 
         this.config = ConfigSchema.load(configPath.resolve(Constants.MOD_ID + ".json").toFile());
         this.descriptions = new DescriptionManager(this.config);
@@ -37,7 +43,10 @@ public class EnchDescCommon {
 
                 if (!config.onlyDisplayInEnchantingTable || Minecraft.getInstance().screen instanceof EnchantmentScreen) {
 
-                    final Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
+                    final Map<Enchantment, Integer> enchantments = new LinkedHashMap<>(EnchantmentHelper.getEnchantments(stack));
+
+                    // Includes enchantments that are granted to the item without being stored on it.
+                    this.effectiveEnchantments.apply(stack).forEach(enchantments::putIfAbsent);
 
                     if (!enchantments.isEmpty()) {
 
@@ -49,7 +58,7 @@ public class EnchDescCommon {
 
                                 for (Component line : tooltip) {
 
-                                    if (line.equals(fullName)) {
+                                    if (line.equals(fullName) || isNameOf(line, enchantment)) {
 
                                         Component descriptionText = descriptions.get(enchantment);
 
@@ -72,5 +81,11 @@ public class EnchDescCommon {
                 }
             }
         }
+    }
+
+    // Other mods may change the level part of the line, for example to show a level bonus.
+    private static boolean isNameOf(Component line, Enchantment enchantment) {
+
+        return line.getContents() instanceof TranslatableContents contents && contents.getKey().equals(enchantment.getDescriptionId());
     }
 }
